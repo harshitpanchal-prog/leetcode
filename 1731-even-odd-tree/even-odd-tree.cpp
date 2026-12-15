@@ -11,38 +11,26 @@
  */
 class Solution {
 public:
-    bool isEvenOddTree(TreeNode* root) {
-        queue<TreeNode*>q;
-        q.push(root);
-        bool even_level=true;
-        while(!q.empty()){
-            int n=q.size();
-            int prev;
-            if(even_level){
-                prev=INT_MIN;
-            }else{
-                prev=INT_MAX;
-            }
-            while(n--){
-                TreeNode*curr=q.front();
-                q.pop();
-                if(even_level&&(curr->val %2==0 || curr->val<=prev)){
-                    return false;
-                }
-                if(!even_level&&(curr->val%2!=0 || curr->val>=prev)){
-                    return false;
-                }
-                prev=curr->val;
-                if(curr->left){
-                    q.push(curr->left);
-                }
-                if(curr->right){
-                    q.push(curr->right);
-                }
-                
-            }
-            even_level=!even_level;
+    vector<int>levelPrev;
+    bool solve(TreeNode*root,int level){
+        if(!root){
+            return true;
         }
-        return true;
+        if(level%2==root->val%2){
+            return false;
+        }
+        if(level>=levelPrev.size()){
+            levelPrev.resize(level+1);
+        }
+        if(levelPrev[level]!=0){
+            if((level%2==0 && root->val <=levelPrev[level]) || (level%2!=0 && root->val>=levelPrev[level])){
+                return false;
+            }
+        }
+        levelPrev[level]=root->val;
+        return solve(root->left,level+1)&&solve(root->right,level+1);
+    }
+    bool isEvenOddTree(TreeNode* root) {
+        return solve(root,0);
     }
 };
