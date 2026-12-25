@@ -9,9 +9,9 @@ public:
         freeArray.push_back(eventTime-endTime[endTime.size()-1]);
         int i=0;
         int j=0;
-        long long maxSum=0;
-        long long n=freeArray.size();
-        long long currSum=0;
+        int maxSum=0;
+        int n=freeArray.size();
+        int currSum=0;
         while(j<n){
             currSum+=freeArray[j];
             while(i<n && j-i+1>k+1){
