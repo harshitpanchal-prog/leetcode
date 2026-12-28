@@ -1,7 +1,7 @@
 class Solution {
 public:
     int n;
-    int t[2501][2501];
+    int t[1001][1001];
     int lis(vector<vector<int>>&nums , int prev_idx , int curr_idx){
         if(curr_idx == n){
             return 0;
